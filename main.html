@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!--Menu-->
+    <header>
+        <nav>
+            <div class="logo">
+                Carlos Eduardo Olenik
+            </div>
+            <div class="menu-mobile"onclick="abrirMenu()">
+                ☰
+            </div>
+
+            <!--Redirecionar-->
+            <div class="menu" id="menu">
+                <a href="#sobre">
+                    Sobre Mim
+                </a>
+                <a href="#formacao">
+                    Formação
+                </a>
+                <a href="#portfolio">
+                    Portfólio
+                </a>
+                <a href="#contato">
+                    Contato
+                </a>
+
+                <!-- Tema -->
+                <button class="tema" onclick="trocarTema()">
+                    Tema
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!--Sobre-->
+    <section id="sobre">
+
+        <h1>
+            Sobre Mim
+        </h1>
+        <p>
+            Sou Carlos Eduardo Olenik, tenho 20 anos. Sou novo no mercado de trabalho, porém tenho ambições e busco alcançá-las com trabalho e socialização proativa, meus hobbies são Desenhar, Programar e Jogos.
+            Busco empregos na área Industrial relacionadas a TI.
+        </p>
+    </section>
+
+    <!-- Formação -->
+    <section id="formacao">
+
+        <h1>
+            Formação
+        </h1>
+        <p>
+            Ensino médio completo. Cursando Análise e Desenvolvimento de Sistemas.
+        </p>
+    </section>
+
+    <!-- Portifólio -->
+    <section id="portfolio">
+        <h1>
+            Portfólio
+        </h1>
+
+        <div class="portfolio-links">
+
+            <a href="https://olenik01.github.io/Hypercarry/" target="_blank" rel="noopener noreferrer">https://olenik01.github.io/Hypercarry/</a>
+
+            <a href="https://olenik01.github.io/Netflix-2-Mobile-Patch/" target="_blank" rel="noopener noreferrer">https://olenik01.github.io/Netflix-2-Mobile-Patch/</a>
+
+            <a href="https://olenik01.github.io/Teclado/" target="_blank" rel="noopener noreferrer">https://olenik01.github.io/Teclado/</a>
+
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <h1>
+            Contato
+        </h1>
+        <form id="formulario">
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Digite seu nome"
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Digite seu e-mail"
+            >
+
+            <textarea
+                id="mensagem"
+                placeholder="Digite sua mensagem"
+            ></textarea>
+
+            <button
+                type="submit"
+                class="btn-enviar"
+            >
+                Enviar
+            </button>
+        </form>
+    </section>
+
+    <footer>
+        © Copyright Carlos Eduardo Olenik - 2026
+    </footer>
+
+    <!-- Javascript -->
+
+    <script>
+
+        // Menu
+        function abrirMenu(){
+
+            const menu = document.getElementById("menu");
+
+            menu.classList.toggle("active");
+
+        }
+
+        // Tema
+        function trocarTema(){
+
+            document.body.classList.toggle("dark-mode");
+
+        }
+
+        // Forms
+        const formulario = document.getElementById("formulario");
+
+        formulario.addEventListener("submit", function(event){
+
+            event.preventDefault();
+
+            let nome = document.getElementById("nome").value;
+
+            let email = document.getElementById("email").value;
+
+            let mensagem = document.getElementById("mensagem").value;
+
+            let validarEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if(
+                nome === "" ||
+                email === "" ||
+                mensagem === ""
+            ){
+                alert("Preencha todos os campos!");
+                return;
+            }
+
+            if(!validarEmail.test(email)){
+                alert("Digite um e-mail válido!");
+                return;
+            }
+
+            alert("Mensagem enviada com sucesso!");
+            formulario.reset();
+
+        });
+    </script>
+</body>
+</html>
